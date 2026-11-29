@@ -1,0 +1,38 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+CONSTANT SEVERITY_MINOR = 1
+CONSTANT SEVERITY_MODERATE = 2
+CONSTANT SEVERITY_SEVERE = 3
+CONSTANT MIN_QUANTITY = 0
+CONSTANT PRIORITY_LOW = "Low"
+CONSTANT PRIORITY_MEDIUM = "Medium"
+CONSTANT PRIORITY_HIGH = "High"
+CONSTANT STATUS_PENDING = "Pending"
+CONSTANT STATUS_IN_PROGRESS = "In Progress"
+CONSTANT STATUS_COMPLETED = "Completed"
+CONSTANT EXIT_OPTION = 4
+RECORD WasteReport
+    reportID, communityName, wasteLocation, wasteType AS STRING
+    wasteQuantity AS REAL
+    severityLevel AS INTEGER
+    reportDate AS DATE
+    priority, collectionStatus AS STRING
+END RECORD
+
+// Shared state: reportList and reportCounter belong to the main controller.
+// Input values are checked before conversion to their declared record types.
+// Supporting operations are abstract, not executable implementations:
+// LoadRecords: return saved valid records, or empty list on first use.
+// LoadLastIssuedCounter: return saved counter, or zero on first use.
+// SaveRecords: preserve reportList and reportCounter together.
+// VerifyCurrentUserAuthorisation: return trusted role check as Boolean.
+// IsNumeric, IsInteger, IsValidDate, CurrentDate, TRIM, LENGTH:
+// standard conceptual validation and utility operations.
+// FormatMinimumThreeDigits: pad with leading zeros without truncating.
+// NOT_FOUND: sentinel indicating no matching record.
+// Assumptions: single-user logical execution, successful storage operations,
+// and stored records satisfy the validation and status invariants.
+// Quantity is estimated kilograms. Dates are calendar dates.
+// Authentication, storage implementation and concurrency are out of scope.

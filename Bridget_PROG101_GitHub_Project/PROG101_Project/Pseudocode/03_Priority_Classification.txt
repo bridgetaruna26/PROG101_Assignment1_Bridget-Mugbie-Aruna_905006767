@@ -1,0 +1,15 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+FUNCTION DeterminePriority(severityLevel) RETURNS STRING
+    IF severityLevel = SEVERITY_SEVERE THEN
+        RETURN PRIORITY_HIGH
+    ELSE IF severityLevel = SEVERITY_MODERATE THEN
+        RETURN PRIORITY_MEDIUM
+    ELSE IF severityLevel = SEVERITY_MINOR THEN
+        RETURN PRIORITY_LOW
+    ELSE
+        RETURN "Invalid severity"
+    END IF
+END FUNCTION

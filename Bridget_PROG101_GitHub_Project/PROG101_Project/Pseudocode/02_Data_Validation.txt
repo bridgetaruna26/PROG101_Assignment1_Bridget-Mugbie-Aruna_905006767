@@ -1,0 +1,35 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+FUNCTION ValidateReport(report) RETURNS (BOOLEAN, LIST)
+    DECLARE errors AS LIST OF STRINGS
+    errors ← EMPTY LIST
+    IF TRIM(report.communityName) = "" THEN
+        APPEND "Community name is required" TO errors
+    END IF
+    IF TRIM(report.wasteLocation) = "" THEN
+        APPEND "Waste location is required" TO errors
+    END IF
+    IF TRIM(report.wasteType) = "" THEN
+        APPEND "Waste type is required" TO errors
+    END IF
+    IF NOT IsNumeric(report.wasteQuantity) THEN
+        APPEND "Quantity must be numeric" TO errors
+    ELSE IF report.wasteQuantity ≤ MIN_QUANTITY THEN
+        APPEND "Quantity must be greater than zero" TO errors
+    END IF
+    IF NOT IsInteger(report.severityLevel) THEN
+        APPEND "Severity must be an integer" TO errors
+    ELSE IF NOT (report.severityLevel = SEVERITY_MINOR OR
+                 report.severityLevel = SEVERITY_MODERATE OR
+                 report.severityLevel = SEVERITY_SEVERE) THEN
+        APPEND "Severity must be 1, 2 or 3" TO errors
+    END IF
+    IF NOT IsValidDate(report.reportDate) THEN
+        APPEND "Invalid reporting date" TO errors
+    ELSE IF report.reportDate > CurrentDate() THEN
+        APPEND "Reporting date cannot be in the future" TO errors
+    END IF
+    RETURN (LENGTH(errors) = 0, errors)
+END FUNCTION

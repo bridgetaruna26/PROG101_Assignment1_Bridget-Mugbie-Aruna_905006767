@@ -1,0 +1,45 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+PROCEDURE GenerateSummary()
+    DECLARE totalReports, highPriorityCount, mediumPriorityCount AS INTEGER
+    DECLARE lowPriorityCount, pendingCount, inProgressCount, completedCount AS INTEGER
+    DECLARE totalWasteQuantity, completionRate AS REAL
+    totalReports ← 0
+    highPriorityCount ← 0
+    mediumPriorityCount ← 0
+    lowPriorityCount ← 0
+    pendingCount ← 0
+    inProgressCount ← 0
+    completedCount ← 0
+    totalWasteQuantity ← 0.0
+    completionRate ← 0.0
+    IF LENGTH(reportList) = 0 THEN
+        OUTPUT "No waste reports available"
+        RETURN
+    END IF
+    FOR EACH report IN reportList DO
+        totalReports ← totalReports + 1
+        totalWasteQuantity ← totalWasteQuantity + report.wasteQuantity
+        IF report.priority = PRIORITY_HIGH THEN
+            highPriorityCount ← highPriorityCount + 1
+        ELSE IF report.priority = PRIORITY_MEDIUM THEN
+            mediumPriorityCount ← mediumPriorityCount + 1
+        ELSE
+            lowPriorityCount ← lowPriorityCount + 1
+        END IF
+        IF report.collectionStatus = STATUS_PENDING THEN
+            pendingCount ← pendingCount + 1
+        ELSE IF report.collectionStatus = STATUS_IN_PROGRESS THEN
+            inProgressCount ← inProgressCount + 1
+        ELSE
+            completedCount ← completedCount + 1
+        END IF
+    END FOR
+    completionRate ← (completedCount / totalReports) × 100
+    OUTPUT totalReports, totalWasteQuantity
+    OUTPUT highPriorityCount, mediumPriorityCount, lowPriorityCount
+    OUTPUT pendingCount, inProgressCount, completedCount
+    OUTPUT "Completion rate (%)", completionRate
+END PROCEDURE

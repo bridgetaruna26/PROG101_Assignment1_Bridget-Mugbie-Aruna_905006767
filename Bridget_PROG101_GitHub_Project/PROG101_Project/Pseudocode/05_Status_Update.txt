@@ -1,0 +1,32 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+PROCEDURE UpdateStatus()
+    DECLARE isAuthorised, allowed AS BOOLEAN
+    DECLARE requestedID, newStatus AS STRING
+    isAuthorised ← VerifyCurrentUserAuthorisation()
+    IF NOT isAuthorised THEN
+        OUTPUT "Access denied"
+        RETURN
+    END IF
+    INPUT requestedID
+    report ← FindReport(requestedID)
+    IF report = NOT_FOUND THEN
+        OUTPUT "Report not found"
+        RETURN
+    END IF
+    OUTPUT report
+    INPUT newStatus
+    allowed ← (report.collectionStatus = STATUS_PENDING AND
+               newStatus = STATUS_IN_PROGRESS) OR
+              (report.collectionStatus = STATUS_IN_PROGRESS AND
+               newStatus = STATUS_COMPLETED)
+    IF allowed THEN
+        report.collectionStatus ← newStatus
+        CALL SaveRecords()
+        OUTPUT "Status updated successfully"
+    ELSE
+        OUTPUT "Invalid status transition"
+    END IF
+END PROCEDURE

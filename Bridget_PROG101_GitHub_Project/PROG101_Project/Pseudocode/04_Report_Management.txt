@@ -1,0 +1,28 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+FUNCTION GenerateReportID() RETURNS STRING
+    DECLARE candidate AS STRING
+    REPEAT
+        reportCounter ← reportCounter + 1
+        candidate ← "WR" + FormatMinimumThreeDigits(reportCounter)
+    UNTIL FindReport(candidate) = NOT_FOUND
+    CALL SaveRecords()
+    RETURN candidate
+END FUNCTION
+
+PROCEDURE StoreReport(report)
+    report.collectionStatus ← STATUS_PENDING
+    APPEND report TO reportList
+    CALL SaveRecords()
+END PROCEDURE
+
+FUNCTION FindReport(requestedID) RETURNS RECORD REFERENCE OR NOT_FOUND
+    FOR EACH report IN reportList DO
+        IF report.reportID = requestedID THEN
+            RETURN REFERENCE TO report
+        END IF
+    END FOR
+    RETURN NOT_FOUND
+END FUNCTION

@@ -1,0 +1,31 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+BEGIN CommunityWasteReportingSystem
+    DECLARE reportList AS LIST OF RECORDS
+    DECLARE reportCounter, menuChoice AS INTEGER
+    reportList ← LoadRecords()
+    reportCounter ← LoadLastIssuedCounter()
+    menuChoice ← 0
+    OUTPUT "COMMUNITY WASTE REPORTING SYSTEM — Freetown"
+    WHILE menuChoice ≠ 4 DO
+        OUTPUT "1. Submit Waste Report"
+        OUTPUT "2. Update Collection Status"
+        OUTPUT "3. Generate Summary Report"
+        OUTPUT "4. Exit System"
+        INPUT menuChoice
+        IF menuChoice = 1 THEN
+            CALL SubmitReport()
+        ELSE IF menuChoice = 2 THEN
+            CALL UpdateStatus()
+        ELSE IF menuChoice = 3 THEN
+            CALL GenerateSummary()
+        ELSE IF menuChoice = 4 THEN
+            CALL SaveRecords()
+            OUTPUT "Thank you for using the system."
+        ELSE
+            OUTPUT "Invalid option. Try again."
+        END IF
+    END WHILE
+END CommunityWasteReportingSystem

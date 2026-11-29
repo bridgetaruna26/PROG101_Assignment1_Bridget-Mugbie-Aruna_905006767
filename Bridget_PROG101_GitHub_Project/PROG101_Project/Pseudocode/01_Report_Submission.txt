@@ -1,0 +1,30 @@
+// Bridget Mugbie Aruna | 905006767 | PROG101
+// Community Waste Collection and Reporting System
+// Logical pseudocode — not executable source code
+
+PROCEDURE SubmitReport()
+    DECLARE report AS RECORD
+    DECLARE isValid AS BOOLEAN
+    DECLARE errors AS LIST OF STRINGS
+    REPEAT
+        INPUT report.communityName
+        INPUT report.wasteLocation
+        INPUT report.wasteType
+        INPUT report.wasteQuantity
+        INPUT report.severityLevel
+        INPUT report.reportDate
+        (isValid, errors) ← ValidateReport(report)
+        IF NOT isValid THEN
+            FOR EACH error IN errors DO
+                OUTPUT error
+            END FOR
+        END IF
+    UNTIL isValid = TRUE
+    report.priority ← DeterminePriority(report.severityLevel)
+    report.reportID ← GenerateReportID()
+    report.collectionStatus ← STATUS_PENDING
+    CALL StoreReport(report)
+    OUTPUT "Report submitted successfully"
+    OUTPUT report.reportID, report.communityName
+    OUTPUT report.priority, report.collectionStatus
+END PROCEDURE
