@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="2.18">
+    <attributes>
+        <attribute name="name" value="05 Generate Report ID" />
+        <attribute name="authors" value="Bridget Mugbie Aruna" />
+        <attribute name="about" value="Increments the report counter and repeats until a unique WR-prefixed ID is found." />
+        <attribute name="saved" value="2026-12-04 15:00:00" />
+        <attribute name="created" value="2026-12-04 15:00:00" />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="reportCounter" type="Integer" array="False" size="" />
+            <declare name="candidate" type="String" array="False" size="" />
+            <declare name="exists" type="Boolean" array="False" size="" />
+            <output expression="&quot;05 GENERATE REPORT ID&quot;" />
+            <output expression="&quot;Enter the last saved report counter (for example, 0 for the first report):&quot;" />
+            <input variable="reportCounter" />
+            <assign variable="reportCounter" expression="reportCounter + 1" />
+            <if expression="reportCounter &lt; 10">
+                <then>
+                    <assign variable="candidate" expression="&quot;WR00&quot; + ToString(reportCounter)" />
+                </then>
+                <else>
+                    <if expression="reportCounter &lt; 100">
+                        <then>
+                            <assign variable="candidate" expression="&quot;WR0&quot; + ToString(reportCounter)" />
+                        </then>
+                        <else>
+                            <assign variable="candidate" expression="&quot;WR&quot; + ToString(reportCounter)" />
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;Generated candidate ID: &quot; + candidate" />
+            <output expression="&quot;Does this ID already exist? Enter true or false:&quot;" />
+            <input variable="exists" />
+            <while expression="exists">
+                <body>
+                    <assign variable="reportCounter" expression="reportCounter + 1" />
+                    <if expression="reportCounter &lt; 10">
+                        <then>
+                            <assign variable="candidate" expression="&quot;WR00&quot; + ToString(reportCounter)" />
+                        </then>
+                        <else>
+                            <if expression="reportCounter &lt; 100">
+                                <then>
+                                    <assign variable="candidate" expression="&quot;WR0&quot; + ToString(reportCounter)" />
+                                </then>
+                                <else>
+                                    <assign variable="candidate" expression="&quot;WR&quot; + ToString(reportCounter)" />
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                    <output expression="&quot;Candidate ID: &quot; + candidate" />
+                    <output expression="&quot;Does this ID already exist? Enter true or false:&quot;" />
+                    <input variable="exists" />
+                </body>
+            </while>
+            <output expression="&quot;Unique report ID: &quot; + candidate" />
+            <output expression="&quot;Save the updated counter with the report records.&quot;" />
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="2.18">
+    <attributes>
+        <attribute name="name" value="03 Data Validation" />
+        <attribute name="authors" value="Bridget Mugbie Aruna" />
+        <attribute name="about" value="Checks each report field and builds a message containing all validation errors." />
+        <attribute name="saved" value="2026-12-04 15:00:00" />
+        <attribute name="created" value="2026-12-04 15:00:00" />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="community" type="String" array="False" size="" />
+            <declare name="location" type="String" array="False" size="" />
+            <declare name="wasteType" type="String" array="False" size="" />
+            <declare name="quantity" type="Real" array="False" size="" />
+            <declare name="severity" type="Integer" array="False" size="" />
+            <declare name="reportDate" type="String" array="False" size="" />
+            <declare name="errors" type="String" array="False" size="" />
+            <declare name="valid" type="Boolean" array="False" size="" />
+            <output expression="&quot;03 DATA VALIDATION&quot;" />
+            <output expression="&quot;Enter community:&quot;" />
+            <input variable="community" />
+            <output expression="&quot;Enter location:&quot;" />
+            <input variable="location" />
+            <output expression="&quot;Enter waste type:&quot;" />
+            <input variable="wasteType" />
+            <output expression="&quot;Enter quantity in kg:&quot;" />
+            <input variable="quantity" />
+            <output expression="&quot;Enter severity (1-3):&quot;" />
+            <input variable="severity" />
+            <output expression="&quot;Enter report date:&quot;" />
+            <input variable="reportDate" />
+            <assign variable="errors" expression="&quot;&quot;" />
+            <if expression="community = &quot;&quot;">
+                <then>
+                    <assign variable="errors" expression="errors + &quot;Community is required. &quot;" />
+                </then>
+                <else>
+                    <assign variable="errors" expression="errors" />
+                </else>
+            </if>
+            <if expression="location = &quot;&quot;">
+                <then>
+                    <assign variable="errors" expression="errors + &quot;Location is required. &quot;" />
+                </then>
+                <else>
+                    <assign variable="errors" expression="errors" />
+                </else>
+            </if>
+            <if expression="wasteType = &quot;&quot;">
+                <then>
+                    <assign variable="errors" expression="errors + &quot;Waste type is required. &quot;" />
+                </then>
+                <else>
+                    <assign variable="errors" expression="errors" />
+                </else>
+            </if>
+            <if expression="quantity &lt;= 0">
+                <then>
+                    <assign variable="errors" expression="errors + &quot;Quantity must be greater than zero. &quot;" />
+                </then>
+                <else>
+                    <assign variable="errors" expression="errors" />
+                </else>
+            </if>
+            <if expression="severity &lt; 1 or severity &gt; 3">
+                <then>
+                    <assign variable="errors" expression="errors + &quot;Severity must be 1, 2, or 3. &quot;" />
+                </then>
+                <else>
+                    <assign variable="errors" expression="errors" />
+                </else>
+            </if>
+            <if expression="reportDate = &quot;&quot;">
+                <then>
+                    <assign variable="errors" expression="errors + &quot;Report date is required. &quot;" />
+                </then>
+                <else>
+                    <assign variable="errors" expression="errors" />
+                </else>
+            </if>
+            <assign variable="valid" expression="errors = &quot;&quot;" />
+            <if expression="valid">
+                <then>
+                    <output expression="&quot;Validation passed. The report details are acceptable.&quot;" />
+                </then>
+                <else>
+                    <output expression="&quot;Validation errors found:&quot;" />
+                    <output expression="errors" />
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

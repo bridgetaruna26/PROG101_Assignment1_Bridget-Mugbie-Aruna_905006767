@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<flowgorithm fileversion="2.18">
+    <attributes>
+        <attribute name="name" value="01 Main System" />
+        <attribute name="authors" value="Bridget Mugbie Aruna" />
+        <attribute name="about" value="Main menu. Selects report submission, saving, status update, or summary generation." />
+        <attribute name="saved" value="2026-12-04 15:00:00" />
+        <attribute name="created" value="2026-12-04 15:00:00" />
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters />
+        <body>
+            <declare name="choice" type="Integer" array="False" size="" />
+            <output expression="&quot;01 MAIN SYSTEM&quot;" />
+            <output expression="&quot;Loading saved reports and last report ID counter...&quot;" />
+            <output expression="&quot;Menu: 1. Submit Report  2. Save Records  3. Update Status  4. Generate Summary&quot;" />
+            <output expression="&quot;Enter your choice (1-4):&quot;" />
+            <input variable="choice" />
+            <if expression="choice = 1">
+                <then>
+                    <output expression="&quot;Opening Report Submission module...&quot;" />
+                </then>
+                <else>
+                    <if expression="choice = 2">
+                        <then>
+                            <output expression="&quot;Saving report records...&quot;" />
+                        </then>
+                        <else>
+                            <if expression="choice = 3">
+                                <then>
+                                    <output expression="&quot;Opening Update Status module...&quot;" />
+                                </then>
+                                <else>
+                                    <if expression="choice = 4">
+                                        <then>
+                                            <output expression="&quot;Generating report summary...&quot;" />
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Invalid option. Please run the system again and choose 1-4.&quot;" />
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;Thank you for using the Waste Reporting System.&quot;" />
+        </body>
+    </function>
+</flowgorithm>
